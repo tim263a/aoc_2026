@@ -10,3 +10,6 @@ codegen-units = 1
 panic = "abort"
 
 [dependencies]
+
+[toolchain]
+channel = "nightly"

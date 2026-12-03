@@ -1,11 +1,7 @@
-#![feature(slice_partial_sort_unstable)]
-
-mod day02;
-
 use std::collections::HashMap;
 use std::fs;
 
-fn main() {
+pub fn day01_main() {
     // let contents: String = fs::read_to_string("input/day01.txt")
         // .expect("Should have been able to read the file");
 
