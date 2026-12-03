@@ -1,16 +1,7 @@
 use std::fs;
 
-fn is_corner(map: &Vec<Vec<char>>, x: usize, y: usize) -> u32 {
-    if map[x][y] == '#' {
-        1
-    } else {
-        0
-    }
-}
-
-fn is_corner_checked(map: &Vec<Vec<char>>, x: isize, y: isize) -> bool {
-    let length: isize = map[0].len() as isize;
-    x >= 0 && y >= 0 && x < length && y < length && is_corner(map, x as usize, y as usize) == 1
+fn is_corner(map: &Vec<Vec<char>>, x: usize, y: usize) -> bool {
+    map[x][y] == '#'
 }
 
 pub fn day03_main() {
@@ -35,12 +26,11 @@ pub fn day03_main() {
             let max_size = usize::min(length - i, length - j);
             for k in 1..max_size {
                 let mut corners = 0;
-                corners += is_corner(&lines, i, j);
-                corners += is_corner(&lines, i + k, j);
-                corners += is_corner(&lines, i, j + k);
-                corners += is_corner(&lines, i + k, j + k);
-                // println!("{} {} {} {}", i, j, i + k, j + k);
-                if corners == 4 {
+                if (is_corner(&lines, i, j) &&
+                    is_corner(&lines, i + k, j) &&
+                    is_corner(&lines, i, j + k) &&
+                    is_corner(&lines, i + k, j + k))
+                {
                     squares += 1;
                 }
             }
@@ -50,18 +40,27 @@ pub fn day03_main() {
     println!("Part1: {}", squares);
 
     let mut squares2 = squares;
-    for i in 0..length as isize {
-        for j in 0..length as isize {
-            if is_corner(&lines, i as usize, j as usize) == 0 { continue; }
+    for i in 0..length {
+        for j in 0..length {
+            if !is_corner(&lines, i, j) { continue; }
 
-            for k in i+1..length as isize {
-                for l in j+1..length as isize {
+            for k in i+1..length {
+                for l in j+1..length {
                     let dx = k - i;
                     let dy = l - j;
 
-                    if  is_corner_checked(&lines, k, l) &&
-                        is_corner_checked(&lines, k - dy, l + dx) &&
-                        is_corner_checked(&lines, i - dy, j + dx) {
+                    if ((l + dx >= length) ||
+                        (j + dx >= length) ||
+                        (k < dy) ||
+                        (i < dy))
+                    {
+                        continue;
+                    }
+
+                    if (is_corner(&lines, k, l) &&
+                        is_corner(&lines, k - dy, l + dx) &&
+                        is_corner(&lines, i - dy, j + dx))
+                    {
                         squares2 += 1;
                     }
                 }
