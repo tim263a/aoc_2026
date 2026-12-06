@@ -6,7 +6,7 @@ fn is_corner(map: &Vec<Vec<char>>, x: usize, y: usize) -> bool {
 
 pub fn day03_main() {
     let contents: String =
-        if false {
+        if true {
             fs::read_to_string("input/day03.txt")
             // fs::read_to_string("examples/day03_1.txt")
             // fs::read_to_string("examples/day03_2_1.txt")
@@ -45,12 +45,12 @@ pub fn day03_main() {
             if !is_corner(&lines, i, j) { continue; }
 
             for k in i+1..length {
-                for l in j+1..length {
-                    let dx = k - i;
+                let dx = k - i;
+
+                for l in j+1..length-dx {
                     let dy = l - j;
 
-                    if ((l + dx >= length) ||
-                        (j + dx >= length) ||
+                    if ((j + dx >= length) ||
                         (k < dy) ||
                         (i < dy))
                     {
