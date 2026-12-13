@@ -5,7 +5,8 @@ mod day02;
 mod day03;
 mod day06;
 mod day08;
+mod day09;
 
 fn main() {
-    day08::day08_main();
+    day09::day09_main();
 }
